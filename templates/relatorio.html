@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <!-- TITULO RELATORIO -->
+    <meta charset="UTF-8" />
+    <title>Relatório de Chamados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/relatorio.css') }}">    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    <meta http-equiv="refresh" content="45">
+    
+</head>
+
+<body>
+
+    <!-- DADOS DO ANO/MES DO TITULO DO RELATORIO -->
+    <div class="container">
+      {% set nomes_meses = ["", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+                            "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"] %}
+      <h1>
+        Relatório de Chamados - 
+        {% if mes == 0 %}
+          Todos os Meses
+        {% else %}
+          {{ nomes_meses[mes] }}
+        {% endif %}/{{ ano }}
+      </h1>
+
+    <!-- DADOS DE BUSCA DO RELATORIO -->
+    <form method="post" class="center-data filtro-form">
+      <label for="usuario">Usuário:</label>
+        <select id="usuario" name="usuario">
+          <option value="0" {% if usuario_selecionado == '0' %}selected{% endif %}>Todos</option>
+          {% for u in usuarios %}
+            <option value="{{ u.username }}" {% if usuario_selecionado == u.username %}selected{% endif %}>{{ u.username }}</option>
+          {% endfor %}
+        </select>
+      
+      <label for="mes">Mês:</label>
+        <select id="mes" name="mes">
+          <option value="0" {% if mes == 0 %}selected{% endif %}>Todos</option>
+                  {% set nomes_meses = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+                                "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"] %}
+          {% for i in range(1, 13) %}
+            <option value="{{ i }}" {% if mes == i %}selected{% endif %}>{{ nomes_meses[i - 1] }}</option>
+          {% endfor %}
+        </select>
+      
+      <label for="ano">Ano:</label>
+        <input type="number" id="ano" name="ano" value="{{ ano }}" required>
+
+      <button id="btnFiltrar" type="submit" class="btn-filtrar" title="Filtrar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-funnel" viewBox="0 0 16 16">
+        <path d="M1.5 1.5A.5.5 0 0 1 2 1h12a.5.5 0 0 1 .39.812L10 7.028V13.5a.5.5 0 0 1-.684.474l-2-0.75A.5.5 0 0 1 7 12.75V7.028L1.61 1.812A.5.5 0 0 1 1.5 1.5z"/>
+        </svg>
+      </button>      
+    </form>
+
+    <!-- DOWNLOAD RELATORIO -->
+    <div class="buttons-group" style="margin-top: 20px;">
+
+        <!-- DOWNLOAD RELATORIO DO FILTRO-->
+        <form id="formDownloadFiltro" action="{{ url_for('chamados.relatorio_excel') }}" method="get" style="display: inline-block; margin-right: 10px;">
+          <input type="hidden" name="mes" value="{{ mes }}">
+          <input type="hidden" name="ano" value="{{ ano }}">
+          <input type="hidden" name="usuario" value="{{ usuario_selecionado }}">
+          <button id="btnDownloadFiltro"
+                  title="Download Relatório" 
+                  type="submit" 
+                  class="flat disabled-download"
+                  style="display: flex; align-items: center; gap: 6px;" 
+                  disabled>
+                  
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 24 24">
+              <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13a1 1 0 0 1-1-1V3.5zM12 12v5m0 0l-2-2m2 2l2-2"
+                stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Baixar Relatório do Filtro
+          </button>
+        </form>
+
+        <form action="{{ url_for('chamados.baixar_todos_excel') }}" method="get" style="display: inline-block;">
+          <button title="Download Relatório" type="submit" class="flat" style="display: flex; align-items: center; gap: 6px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 24 24">
+              <path d="M6 2a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6H6zm7 1.5L18.5 9H13a1 1 0 0 1-1-1V3.5zM12 12v5m0 0l-2-2m2 2l2-2"
+                stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Baixar Todos os Chamados
+          </button>
+        </form>
+
+        <button id="btnResetarFiltro" type="button" class="btn-resetar" title="Resetar filtro">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" width="24" height="24">
+            <path d="M3 4a1 1 0 0 1 1-1h16a1 1 0 0 1 .7 1.7l-6 6v7a1 1 0 0 1-2 0v-7l-6-6A1 1 0 0 1 3 4zM18.7 16.3a1 1 0 1 0-1.4-1.4L16 16.59l-1.3-1.3a1 1 0 0 0-1.4 1.4L14.59 18l-1.3 1.3a1 1 0 1 0 1.4 1.4L16 19.41l1.3 1.3a1 1 0 0 0 1.4-1.4L17.41 18l1.3-1.3z"/>
+          </svg>
+        </button>
+
+      
+    </div>    
+
+    
+
+
+    <!-- PAGINAÇÃO DE RELATORIO -->
+    {% if paginacao.pages > 1 %}
+          <div class="pagination" style="margin-top: 10px; display: flex; justify-content: center;">
+            {% if paginacao.has_prev %}
+                <a href="{{ url_for('chamados.relatorio', pagina=1, busca=busca) }}">«</a>
+                <a href="{{ url_for('chamados.relatorio', pagina=paginacao.prev_num, busca=busca) }}">‹</a>
+            {% else %}
+                <span>«</span>
+                <span>‹</span>
+            {% endif %}
+
+            {% for p in range(1, paginacao.pages + 1) %}
+                {% if p == paginacao.page %}
+                <span class="active">{{ p }}</span>
+                {% elif p >= paginacao.page - 1 and p <= paginacao.page + 1 %}
+                <a href="{{ url_for('chamados.relatorio', pagina=p, busca=busca) }}">{{ p }}</a>
+                {% elif p == 1 or p == paginacao.pages %}
+                <a href="{{ url_for('chamados.relatorio', pagina=p, busca=busca) }}">{{ p }}</a>
+                {% elif p == paginacao.page - 2 or p == paginacao.page + 2 %}
+                <span>…</span>
+                {% endif %}
+            {% endfor %}
+
+            {% if paginacao.has_next %}
+                <a href="{{ url_for('chamados.relatorio', pagina=paginacao.next_num, busca=busca) }}">›</a>
+                <a href="{{ url_for('chamados.relatorio', pagina=paginacao.pages, busca=busca) }}">»</a>
+            {% else %}
+                <span>›</span>
+                <span>»</span>
+            {% endif %}
+          </div>
+    {% endif %}
+
+      <!-- TABELA DE RELATORIO -->
+      <div class="table-wrapper">
+          <table border="1" cellpadding="5" >
+
+                  <tr>
+                    <th style="text-align:center">ID Chamado</th>
+                    <th style="text-align:center">Usuário</th>
+                    <th style="text-align:center">Data</th>
+                    <th style="text-align:center">Urgência</th>
+                    <th style="text-align:center">Status</th>
+                    <th style="text-align:center">Descrição</th>
+                  </tr>
+
+                  {% for c in chamados %}
+
+                    <tr ondblclick="abrirChamadoCompleto('{{ c.id }}',
+                                           '{{ c.usuario.username }}',
+                                           '{{ c.data.strftime('%d/%m/%Y %H:%M') }}',
+                                           '{{ c.urgencia }}',
+                                           '{{ c.status }}',
+                                           `{{ c.descricao | replace('\n', '<br>') | escape }}`)">
+
+                      <td style="text-align:center">{{ c.id }}</td>
+                      <td style="text-align:center">{{ c.usuario.username }}</td>
+                      <td style="text-align:center;">{{ c.data.strftime('%d/%m/%Y %H:%M') }}</td>
+                      <td style="text-align:center">{{ c.urgencia }}</td>
+                      <td style="text-align:center">{{ c.status }}</td>
+                      <td class="descricao-limitada">{{ c.descricao }}</td>
+                    </tr>
+
+                  {% endfor %}
+          </table>
+      </div>
+
+      <!-- SAIR DE RELATORIO -->
+      <a href="{{ url_for('chamados.index') }}" id="voltarIndex" class="voltar" title="Voltar ao Menu">← Voltar</a>
+
+  </div>
+
+  <!-- EXIBIR CHAMADO COMPLETO -->
+    <div id="modalChamado" class="modal hidden">
+        <div class="modal-content">
+            <span class="close" onclick="fecharModalChamado()">&times;</span>
+            <h2>Chamado Review</h2>
+            <p><strong>ID Chamado:</strong> <span id="modal-id"></span></p>
+            <p><strong>Usuário:</strong> <span id="modal-usuario"></span></p>
+            <p><strong>Data - Hora:</strong> <span id="modal-data"></span></p>
+            <p><strong>Urgência:</strong> <span id="modal-urgencia"></span></p>
+            <p><strong>Status:</strong> <span id="modal-status"></span></p>
+            <p><strong>Descrição:</strong></p>
+            
+            <div id="modal-descricao" style="
+                white-space: pre-wrap;
+                word-break: break-word;
+                overflow-wrap: break-word;
+                max-height: 300px;
+                overflow-y: auto;                    
+                padding: 10px;
+                border-radius: 6px;
+                background-color: #f9f9f9e0;
+                ">
+            </div>
+        </div>
+    </div>
+
+  </div>
+
+    <!-- GUIA DO CHAMADO -->
+    <div class="help-icon" id="helpBtn" title="Suporte">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </div>
+
+    <div id="helpOverlay" class="overlay hidden"></div>
+
+    <div class="help-popup" id="helpPopup">
+      <span class="close" onclick="fecharGuia()">&times;</span>
+        <h3 style="align-items: center">Guia do Chamado ao T.I</h3><br>
+        <p>
+          1. Download de relatório.<br><br>
+          2. Busque por usuário ou data.<br></a><br>
+          3. Opção de fazer download de todos os chamados ou apenas do filtro.<br></a> <br>
+          4. Para suporte, contate o administrador.<br><br>
+          Contato:&#160&#160<a href="mailto:thales@goialli.com.br" style="color: rgb(48, 48, 48)" title="http://send.email/.com.br"><b>thales@goialli.com.br</b></a>
+        </p>
+    </div>      
+       
+
+
+  <!-- HABILITA BTN DOWNLOAD DE FILTRO SO SE FILTRAR-->
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const filtroForm = document.querySelector(".filtro-form");
+    const downloadBtn = document.getElementById("btnDownloadFiltro");
+    const btnFiltrar = document.getElementById("btnFiltrar");
+    const btnResetarFiltro = document.getElementById("btnResetarFiltro");
+    const btnVoltarIndex = document.getElementById("voltarIndex");
+    const refreshNav = document.getElementById("refresh");
+    const usuarioInput = document.getElementById("usuario");
+    const mesInput = document.getElementById("mes");
+
+    // ✅ Detecta se a página foi recarregada (F5, Ctrl+R, botão de navegador)
+    if (performance.navigation.type === performance.navigation.TYPE_RELOAD) {
+      sessionStorage.removeItem("filtroAplicado");
+    }
+
+    // ✅ Estado inicial do botão de download
+    if (sessionStorage.getItem("filtroAplicado") === "true") {
+      downloadBtn.removeAttribute("disabled");
+      downloadBtn.classList.remove("disabled-download");
+    } else {
+      downloadBtn.setAttribute("disabled", true);
+      downloadBtn.classList.add("disabled-download");
+
+      // Reseta campos apenas se filtro não foi aplicado
+      filtroForm.reset();
+      usuarioInput.value = "0";
+      mesInput.value = "0";
+    }
+
+    // ✅ Ao clicar em FILTRAR
+    btnFiltrar.addEventListener("click", function (event) {
+      event.preventDefault();
+      sessionStorage.setItem("filtroAplicado", "true");
+      filtroForm.submit();
+    });
+
+    // ✅ Ao clicar em RESETAR FILTRO
+    btnResetarFiltro.addEventListener("click", function () {
+      sessionStorage.removeItem("filtroAplicado");
+
+      filtroForm.reset();
+      usuarioInput.value = "0";
+      mesInput.value = "0";
+
+      downloadBtn.setAttribute("disabled", true);
+      downloadBtn.classList.add("disabled-download");
+
+      filtroForm.submit();
+    });
+
+    // ✅ Ao clicar em VOLTAR
+    if (btnVoltarIndex) {
+      btnVoltarIndex.addEventListener("click", function () {
+        sessionStorage.removeItem("filtroAplicado");
+
+        filtroForm.reset();
+        usuarioInput.value = "0";
+        mesInput.value = "0";
+      });
+    }
+
+    // ✅ Ao clicar no botão "refresh" (caso exista no layout)
+    if (refreshNav) {
+      refreshNav.addEventListener("click", function () {
+        sessionStorage.removeItem("filtroAplicado");
+
+        filtroForm.reset();
+        usuarioInput.value = "0";
+        mesInput.value = "0";
+      });
+    }
+  });
+</script>
+
+
+   
+
+  <!-- GUIA -->
+  <script>        
+        document.getElementById("helpBtn").addEventListener("click", function (event) {
+          event.stopPropagation(); // Evita que o clique no botão feche o popup
+          let popup = document.getElementById("helpPopup");
+          popup.style.display = popup.style.display === "block" ? "none" : "block";
+        });
+
+        // Fecha o popup ao clicar fora dele
+        document.addEventListener("click", function (event) {
+          const popup = document.getElementById("helpPopup");
+          const helpBtn = document.getElementById("helpBtn");
+
+          // Se o popup estiver aberto e o clique for fora do botão e do popup, fecha
+          if (popup.style.display === "block" && !helpBtn.contains(event.target) && !popup.contains(event.target)) {
+            popup.style.display = "none";
+          }
+        });
+
+        function fecharGuia() {
+          document.getElementById('helpPopup').style.display = "none";
+          document.getElementById('helpOverlay').classList.add('hidden');
+      }
+  </script>
+
+
+  <!-- GUIA POR CIMA -->
+  <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const helpBtn = document.getElementById("helpBtn");
+        const helpPopup = document.getElementById("helpPopup");
+        const helpOverlay = document.getElementById("helpOverlay");
+
+        helpBtn.addEventListener("click", () => {
+          helpPopup.style.display = "block";
+          helpOverlay.classList.remove("hidden");
+        });
+
+        helpOverlay.addEventListener("click", () => {
+          helpPopup.style.display = "none";
+          helpOverlay.classList.add("hidden");
+        });
+      });
+  </script>
+
+
+<script src="{{ url_for('static', filename='js/relatorio.js') }}" defer></script>
+
+</body>
+</html>

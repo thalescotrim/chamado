@@ -1,0 +1,447 @@
+/* - - - - - - - - - - - CENTRAL DE TEMAS E CORES - - - - - - - - - - - - - - */
+:root{
+  /* valores padrão (tema blue) */
+  --bg1: #0f2027;
+  --bg2: #203a43;
+  --bg3: #173542;
+  --bg4: #0d1b2a;
+
+  --accent: #17e6d0;      
+  --accent-text: #012;    
+  --card-bg: rgba(11,29,35,0.62);
+  --input-bg: rgba(255,255,255,0.04);
+  --text: #e8f2f3;
+  --muted: rgba(255,255,255,0.65);
+  --background: rgb(235, 235, 235);
+}
+
+
+/* - - - - - - - - - - - - - - - - SPINNER - - - - - - - - - - - - - - - - */
+#spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(18, 18, 18, 0.514);
+    z-index: 9999;
+    display: flex;           
+    justify-content: center; 
+    align-items: center;     
+}
+
+.spinner {
+    border: 6px solid #333;
+    border-top: 6px solid #ffffff;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    position: static;  
+    transform: none;   
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }   
+    100% { transform: rotate(360deg); }
+}
+
+
+/* - - - - - - - - - - - - - - CAIXA DE DUVIDA - - - - - - - - - - - - - - */
+.help-icon {
+    position: absolute;
+    top: 40px;  
+    right: 200px;
+    cursor: pointer;
+    color: white;
+}
+
+.help-icon:hover svg {
+    transform: scale(1.2);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.753); /* Transparência escura */
+  z-index: 998;
+}
+
+/* OCULTAR PADRÃO */
+.hidden {
+  display: none;
+}
+
+.help-popup {  
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(to bottom right, #d1d1d1, #afafaf);
+    color: rgb(29, 29, 29);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #424242;
+    z-index: 999;
+    max-width: 500px;
+    display: none;
+    animation: fadeInCentered 1s ease-out forwards;
+}
+
+@keyframes fadeInCentered {
+  from { opacity: 0; transform: translate(-50%, -48%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+@keyframes float {
+  /* 0%   { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); } */
+}
+
+
+/* - - - - - - - - - - - - - - CAIXA DE AVISO - - - - - - - - - - - - - - */
+.aviso-icon {
+    position: absolute;
+    top: 40PX;
+    right: 50px;
+    cursor: pointer;
+    color: white;
+}
+
+.aviso-icon svg:hover {
+    transform: scale(1.2);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.753);
+  z-index: 998;
+}
+
+.hidden {
+  display: none;
+}
+
+.aviso-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(to bottom right, #d1d1d1, #afafaf);
+    color: rgb(29, 29, 29);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #424242;
+    z-index: 999;
+    max-width: 500px;
+    display: none;
+    animation: fadeInCentered 1s ease-out forwards;
+}
+
+@keyframes fadeInCentered {
+  from { opacity: 0; transform: translate(-50%, -48%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+@keyframes float {
+  /* 0%   { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); } */
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* - - - - - - - - - - - - - - BODY DA TELA DE LOGIN - - - - - - - - - - - - - - */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+}
+
+.login-box {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 40px;
+  width: 90%;
+  max-width: 360px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: fadeIn 1s ease forwards, float 6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  /* 0%   { transform: translateY(0); }
+  50%  { transform: translateY(-10px); }
+  100% { transform: translateY(0); } */
+}
+
+
+/* - - - - - - - - - - - - COMPONENTES DA TELA DE LOGIN - - - - - - - - */
+.input-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  outline: none;
+  transition: 0.3s;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  background: rgba(255, 255, 255, 0.15);
+} 
+
+::placeholder{
+  color: rgb(179, 179, 179);
+}
+
+.login-box h2 {
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 14px 4px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  outline: none;
+  transition: 0.3s;
+}
+
+.login-box input:focus {
+  border-color: lightgray;
+  outline: none;
+}
+
+
+/* - - - - - - - - - - - - - - INPUTS E BOTÕES - - - - - - - - - - - */
+input, textarea, select {
+  background: var(--input-bg);
+  color: var(--text);
+  border: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+}
+button, .btn {
+  width: 100%;
+  padding: 13px 4px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+
+  width: 100%;
+  padding: 13px 4px;
+  border: none;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+button:hover, .btn:hover {
+  /* transform: translateY(-2px); */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+
+/* - - - - - - - - - - - - - - LINKS PARA OUTRA TELA - - - - - - - - - - - - */
+.link-left {
+    margin-top: 20px;
+    /* text-align: left; */
+    display: flex;
+    justify-content: space-between;
+}
+.link-left a {
+    color: #ccc;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.link-left a:hover {    
+    color: var(--accent);
+}
+
+
+/* - - - - - - - - - - - - - - MENSAGEM ACESSO NEGADO - - - - - - - - - - - */
+.erro-msg {
+    color: #ff4e4e;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+
+/* - - - - - - - - - - - - - - INPUT COM ÍCONES - - - - - - - - - - - - - - */
+.input-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px 50px; 
+    border: none;
+    border-radius: 6px;
+    outline: none;
+    color: white;
+    background: linear-gradient(
+      to right,
+      rgba(24, 24, 24, 0.45) 0 40px,  
+      var(--input-bg) 40px 100%     
+    );
+    box-sizing: border-box;
+}
+
+.icon-left {
+    position: absolute;
+    left: 11px;
+    top: 35%;
+    transform: translateY(-50%);
+}
+
+.icon-right {
+    position: absolute;
+    right: 12px;
+    top: 40%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.icon-right svg:hover {
+    fill: var(--accent);
+}
+
+
+/* - - - - - - - - - - - - - - LEMBRAR LOGIN - - - - - - - - - - - */
+.remember-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* O botão deslizante */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #555;
+  transition: 0.4s;
+  border-radius: 15px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+/* Quando está marcado */
+.switch input:checked + .slider {  background-color: var(--bg4); }
+.switch input:checked + .slider:before {  transform: translateX(20px); }
+
+.remember-text {  user-select: none; }
+
+
+/* - - - - - - - - - - - RESPONSIVIDADE EXTRA - - - - - - - - */
+@media (max-width: 480px) {
+  .login-box {
+    padding: 20px;
+  }
+  .help-popup, .aviso-popup {
+    right: 10px;
+    width: 200px;
+  }
+  .login-box h2 {
+    font-size: 18px;
+  }
+}
+
+
+/* - - - - - - - - - - - CAPS LOCK - - - - - - - - */
+.caps-warning {
+  display: none;
+  position: absolute;
+  bottom: -10px;
+  left: 42px;
+  font-size: 0.75rem;
+  color: black;
+  background-color: rgba(223, 223, 223, 0.733);
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}

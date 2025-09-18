@@ -1,0 +1,262 @@
+:root{
+    --bg1: #0f2027;
+    --bg2: #203a43;
+    --bg3: #173542;
+    --bg4: #0d1b2a;
+
+    --accent: #17e6d0;      
+    --accent-text: #012;    
+    --card-bg: rgba(11,29,35,0.62);
+    --input-bg: rgba(255,255,255,0.04);
+    --text: #e8f2f3;
+    --muted: rgba(255,255,255,0.65);
+}
+
+
+/* - - - - - - - - - - - - -  TODA TELA DO HTML - - - - - - - - - - - - - - */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-container {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    width: 100%;
+    max-width: 450px;
+    color: white;
+}
+
+.form-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+/* - - - - - - - - - - - - - - CAIXA DE DUVIDA - - - - - - - - - - - - - - */
+.help-icon {
+    position: absolute;
+    top: 30px;
+    right: 200px;
+    cursor: pointer;
+    color: white;
+}
+
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.753);
+    z-index: 998;
+}
+
+.hidden {
+    display: none;
+}
+
+.help-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(to bottom right, #d1d1d1, #afafaf);
+    color: rgb(29, 29, 29);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #585858;
+    z-index: 999;
+    max-width: 500px;
+    display: none;
+    animation: fadeInCentered 1s ease-out forwards;
+}
+
+
+@keyframes fadeInCentered {
+    from { opacity: 0; transform: translate(-50%, -48%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* - - - - - - - - - - - - - - CAIXA DE AVISO - - - - - - - - - - - - - - */
+.aviso-icon {
+    position: absolute;
+    top: 30PX;
+    right: 50px;
+    cursor: pointer;
+    color: white;
+}
+
+.aviso-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(to bottom right, #d1d1d1, #afafaf);
+    color: rgb(29, 29, 29);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #585858;
+    z-index: 999;
+    max-width: 500px;
+    display: none;
+    animation: fadeInCentered 1s ease-out forwards;
+}
+
+@keyframes fadeInCentered {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* - - - - - - - - - - - - -  COMPONENTES - - - - - - - - - - - - - - */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+select {
+    cursor: pointer;
+}
+
+select option {  
+    color: rgb(0, 0, 0);
+}
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+input[readonly] {
+    color: #ccc;
+    background-color: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+textarea::placeholder {
+    color: #bbb;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+
+/* - - - - - - - - - - - - -  VOLTAR AO INDEX - - - - - - - - - - - - - - */
+.voltar {
+    display: inline-block;
+    margin-top: 20px;
+    text-align: center;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.voltar:hover {
+    color: var(--accent);
+}
+
+
+/* - - - - - - - - - - - - - - - - SPINNER - - - - - - - - - - - - - - - - */
+#spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(18, 18, 18, 0.514);
+    z-index: 9999;
+    display: flex;          
+    justify-content: center; 
+    align-items: center;     
+}
+
+.spinner {
+    border: 6px solid #333;
+    border-top: 6px solid #ffffffd5;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    position: static;  
+    transform: none;   
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }   
+    100% { transform: rotate(360deg); }
+}
+
+
+/* - - - - - - - - - - - - ERRO DE MENSAGEM PROIBIDA - - - - - - - - - */
+.mensagem-erro {
+  background-color: #2a0000;
+  color: #ff4c4c;
+  padding: 15px 20px;
+  border: 1px solid #ff4c4c;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 500;
+  margin-bottom: 20px;
+  max-width: 90%;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 0 10px rgba(255, 76, 76, 0.2);
+}

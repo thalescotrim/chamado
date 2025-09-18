@@ -1,0 +1,248 @@
+/* - - - - - - - - - - - - CENTRAL DE TEMAS E CORES - - - - - - - - - - - */
+:root{
+  /* valores padrão (tema blue) */
+  --bg1: #0f2027;
+  --bg2: #203a43;
+  --bg3: #173542;
+  --bg4: #242424;
+  --bg5: #3f3f3f;
+
+  --accent: #23beaf;      /* cor do botão principal */
+  --accent-text: #012;    /* cor do texto do botão */
+  --card-bg: rgba(11,29,35,0.62);
+  --input-bg: rgba(255,255,255,0.04);
+  --text: #e8f2f3;
+  --muted: rgba(255,255,255,0.65);
+}
+
+
+/* - - - - - - - - - - - - - - MARGEM DA TELA - - - - - - - - - - - - - - - */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* - - - - - - - - - - - - -  TODA TELA DO HTML - - - - - - - - - - - - - - */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #121212;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    display: flex;
+}
+
+/* - - - - - - - - - - - - - - CAIXA DE DUVIDA - - - - - - - - - - - - - - */
+.help-icon {
+    position: absolute;
+    top: 30px;   /* antes devia estar 10px ou 20px, aumente aqui */
+    right: 50px;
+    cursor: pointer;
+    color: white;
+}
+
+.help-icon:hover {
+    transform: scale(1.2);
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.753); /* Transparência escura */
+  z-index: 998;
+}
+
+.hidden {
+  display: none;
+}
+
+.help-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(to bottom right, #d1d1d1, #afafaf);
+    color: rgb(29, 29, 29);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px #585858;
+    z-index: 999;
+    max-width: 500px;
+    display: none; /* escondido por padrão */
+    animation: fadeInCentered 1s ease-out forwards;
+}
+
+@keyframes fadeInCentered {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+/* - - - - - - - - - - - -  CONTAINER TRANSLÚCIDO - - - - - - - - - - - - - */
+.container {
+    padding: 30px 40px;
+    border-radius: 16px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+
+/* - - - - - - - - - - - - - - - - - TÍTULO - - - - - - - - - - - - - - - - */
+h1 {
+    text-align: center;
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    color: #cecece;
+}
+
+
+/* - - - - - - - - - - - - - - - - - TABELA - - - - - - - - - - - - - - -  */
+.table-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+table {
+    width: 90%;
+    border-collapse: collapse;
+    background: rgba(45, 107, 99, 0.123);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    overflow: hidden;
+    color: var(--text);
+    box-shadow: 0 7px 30px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+th, td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+}
+
+tr:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+
+/* - - - - - - - - - - - - - - - - - BOTOES - - - - - - - - - - - - - - - - -  */
+.btn {
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 10px 18px;
+    transition: background-color 0.3s ease;
+    border: none;
+}
+
+.btn-delete {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    margin-right: 10px;
+}
+.btn-delete:hover {
+    background-color: #b14343de;
+}
+
+.btn-password {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+.btn-password:hover {
+    background: var(--accent);
+}
+
+
+/* - - - - - - - - - - - - - - - - INPUT DE SENHA - - - - - - - - - - - - - -  */
+input[type="password"] {
+    padding: 8px 12px;
+    margin-right: 10px;
+    border-radius: 6px;
+    border: none;
+    background: var(--bg2);
+    color: #eee;
+    font-weight: 600;
+    font-size: 1rem;
+    width: 180px;
+    transition: background-color 0.3s ease;
+}
+
+input[type="password"]:focus {
+    outline: none;
+    background: var(--bg1);
+}
+
+::placeholder {
+    color: rgba(255, 255, 255, 0.705);
+}
+
+
+/* - - - - - - - - - - - - - - - - - VOLTAR - - - - - - - - - - - - - - - - -  */
+.voltar {
+    display: inline-block;
+    margin-top: 10px;
+    text-align: center;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+    text-decoration: none;
+    transition: opacity 0.5s ease;
+    font-weight: bold;
+}
+
+.voltar:hover {
+    color: var(--accent);
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+
+/* - - - - - - - - - - - - - - SELECT DE ADMIN - - - - - - - - - - - - - - - */
+select[name="is_admin"] {
+    background: var(--bg2);
+    color: rgba(255, 255, 255, 0.705);
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.3s ease, border 0.3s ease;
+    min-width: 80px;
+}
+
+select[name="is_admin"]:hover {
+    background: var(--bg1);
+}
+
+select[name="is_admin"]:focus {
+    outline: none;
+    border: 1px solid var(--accent);
+    background: var(--bg1);
+}
