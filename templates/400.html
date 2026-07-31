@@ -1,16 +1,1 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Requisição Inválida</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/erro.css') }}">
-  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
-</head>
-<body>
-  <div class="error-container">
-    <h1>400</h1>
-    <p>Requisição inválida. Verifique os dados enviados.</p>
-    <a href="{{ url_for('chamados.index') }}">← Voltar para o início</a>
-  </div>
-</body>
-</html>
+{% extends 'base.html' %}{% block title %}Erro 400 · Chamado TI{% endblock %}{% block content %}<div class="error-page"><span class="error-code">400</span><h1>{% if 400 == 400 %}Solicitação inválida{% elif 400 == 403 %}Acesso não autorizado{% else %}Página não encontrada{% endif %}</h1><p>Não foi possível concluir esta navegação.</p><a class="button primary" href="{{ url_for('chamados.index') if current_user.is_authenticated else url_for('auth.login') }}">Voltar ao início</a></div>{% endblock %}

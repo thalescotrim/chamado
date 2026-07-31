@@ -1,118 +1,13 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8" />
-  <title>Chamado ao TI - Novo</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/novoChamado.css') }}">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
-  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
-</head>
-
-<body>
-
-  <!-- BOTÃO DE TEMA -->
-  <a id="themeToggle" class="theme-toggle" title="Trocar tema">
-      <svg width="22" height="22" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" fill="none">
-        <path d="M50 0C30 40 0 70 0 100C0 127.614 22.386 150 50 150C77.614 150 100 127.614 100 100C100 70 70 40 50 0Z" stroke="white" stroke-width="10"/>
-      </svg>
-  </a>
-
-  <!-- PAINEL DE TEMAS -->
-  <div id="themePanel" class="theme-panel" aria-hidden="true">
-      <div class="theme-swatch" data-theme="dark"   style="background: linear-gradient(135deg, #0b0f14,   #323738  );"></div>
-      <div class="theme-swatch" data-theme="sunset" style="background: linear-gradient(135deg, #d3d3d3ff, #979797ff);"></div>
-      <div class="theme-swatch" data-theme="blue"   style="background: linear-gradient(135deg, #0f2027,   #203a43  );"></div>
-      <div class="theme-swatch" data-theme="green"  style="background: linear-gradient(135deg, #002424,   #19534b  );"></div>      
-      <div class="theme-swatch" data-theme="purple" style="background: linear-gradient(135deg, #16001b,   #290036  );"></div>
-      <div class="theme-tip" style="color: white"></div>
-  </div>
-
-  <!-- GUIA DO CHAMADO -->
-  <div class="help-icon" id="helpBtn" title="Suporte">
-    <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-    </svg>  
-  </div>
-  
-  <div id="helpOverlay" class="overlay hidden"></div>
-
-  <div class="help-popup" id="helpPopup">
-    <span class="close" onclick="fecharGuia()">&times;</span>
-      <h3 style="align-items: center">Guia do Chamado ao T.I</h3><br>
-      <p>
-        1. Preencha os campos abaixo para abertura de um novo chamado.<br><br>
-        2. Caso deseja cancelar a abertura do chamado, clique em <a href="{{ url_for('chamados.index') }}" style="color: rgb(48, 48, 48)" title="http://main.com.br"><b>Cancelar</b>.<br></a><br>
-        3. Ainda com dúvidas ?<br>
-        Entre em contato conosco via e-mail.<br><br>
-        Contato:&#160&#160<a href="mailto:thales@goialli.com.br" style="color: rgb(48, 48, 48)" title="http://send.email/.com.br"><b>thales@goialli.com.br</b></a>
-      </p>
-  </div>
-
-
-  <!-- AVISO -->
-  <div class="aviso-icon" id="avisoBtn" title="Aviso">
-    <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-      <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"></path>
-      <line x1="12" y1="9"  x2="12" y2="13"></line>
-      <line x1="12" y1="17" x2="12" y2="17"></line>
-    </svg>
-  </div>
-
-  <div id="avisoOverlay" class="overlay hidden"></div>
-
-  <div class="aviso-popup" id="avisoPopup">
-    <span class="close" onclick="fecharAviso()">&times;</span>
-      <h3 style="align-items: center">⚠️ Aviso</h3>
-      <strong>Atenção:</strong> O sistema de chamados é um canal exclusivo para solicitações técnicas ou administrativas. 
-      <p>
-          Qualquer conteúdo ofensivo, inadequado,
-          de natureza sexual (+18) ou que viole o código de conduta será registrado
-          e poderá resultar em medidas disciplinares !!
-      </p>
-  </div>
-
-  
-  <!-- SPINNER -->
-  <div id="spinner-overlay" style="display: none;">
-    <div class="spinner"></div>
-  </div>
-
-  <!-- FORMULÁRIO PARA NOVO CHAMADO -->
-  <div class="form-container">
-    <h1>Abrir Novo Chamado</h1>
-
-    {% if erro %}
-      <div class="mensagem-erro">
-        {{ erro }}
-      </div>
-    {% endif %}
-
-
-
-    <form method="post" action="{{ url_for('chamados.novo_chamado') }}" id="login-form">
-      <label for="usuario">Usuário:</label>
-      <input type="text" id="usuario" name="usuario" value="{{ current_user.username }}" readonly>
-
-      <label for="urgencia">Urgência:</label>
-      <select id="urgencia" name="urgencia" title="Urgência">
-        <option value="Baixa">Baixa</option>
-        <option value="Média">Média</option>
-        <option value="Alta">Alta</option>
-      </select>
-
-      <label for="descricao">Descrição:</label>
-      <textarea id="descricao" name="descricao" minlength="12" maxlength="500" rows="5"
-        placeholder="Equipe de TI:&#10&#10Em que podemos te ajudar ?" required></textarea>
-
-      <button type="submit" title="Enviar Chamado">Enviar</button>
-    </form>
-
-    <a href="{{ url_for('chamados.index') }}" class="voltar" title="Voltar ao Menu">Cancelar</a>
-  </div>
-
-  
-  <script src="{{ url_for('static', filename='js/novoChamado.js') }}" defer></script>
-
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}Novo chamado · Chamado TI{% endblock %}
+{% block content %}
+<div class="narrow">
+  <div class="page-head"><div><span class="eyebrow">NOVA SOLICITAÇÃO</span><h1>Abrir chamado</h1><p>Descreva o problema com contexto suficiente para acelerar o atendimento.</p></div></div>
+  <form class="card form-card" method="post">
+    {% if erro %}<div class="flash flash-error">{{ erro }}</div>{% endif %}
+    <label>Urgência<select name="urgencia" required><option value="Baixa">Baixa — não impede o trabalho</option><option value="Média" selected>Média — impacto parcial</option><option value="Alta">Alta — operação parada</option></select></label>
+    <label>Descrição<textarea name="descricao" rows="8" minlength="10" maxlength="1500" required placeholder="Ex.: O sistema de faturamento não abre desde 09:20. Já reiniciei o computador e o erro continua."></textarea><small>Inclua o que aconteceu, quando começou e o que você já tentou.</small></label>
+    <div class="form-actions"><a class="button ghost" href="{{ url_for('chamados.index') }}">Cancelar</a><button class="button primary" type="submit">Criar chamado</button></div>
+  </form>
+</div>
+{% endblock %}

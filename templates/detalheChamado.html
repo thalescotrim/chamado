@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Chamado #{{ chamado.id }} · Chamado TI{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><span class="eyebrow">CHAMADO #{{ chamado.id }}</span><h1>Detalhes da solicitação</h1><p>Aberto por {{ chamado.usuario.nome_exibicao }} em {{ chamado.data.strftime('%d/%m/%Y às %H:%M') }}.</p></div>
+  <a class="button ghost" href="{{ url_for('chamados.index') }}">Voltar</a>
+</div>
+
+<div class="detail-grid">
+  <section class="detail-main">
+    <article class="card ticket-card">
+      <div class="ticket-meta"><span class="badge urgency-{{ chamado.urgencia|lower|replace('é','e') }}">{{ chamado.urgencia }}</span><span class="badge status-{{ chamado.status|lower|replace(' ', '-')|replace('í','i') }}">{{ chamado.status }}</span></div>
+      <h2>Descrição</h2><p class="ticket-description">{{ chamado.descricao }}</p>
+      {% if current_user.is_admin %}
+      <form class="status-form" method="post" action="{{ url_for('chamados.alterar_status') }}">
+        <input type="hidden" name="id" value="{{ chamado.id }}"><input type="hidden" name="next" value="{{ request.path }}">
+        <label>Atualizar status<select name="status">{% for item in ['Pendente','Em Andamento','Concluído'] %}<option {% if chamado.status==item %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+        <button class="button secondary" type="submit">Salvar status</button>
+      </form>
+      {% endif %}
+    </article>
+
+    <section class="conversation">
+      <div class="section-head"><div><span class="eyebrow">COMUNICAÇÃO</span><h2>Conversa do chamado</h2></div><span>{{ chamado.comentarios|length }} mensagem(ns)</span></div>
+      {% if chamado.comentarios %}<div class="messages">{% for comentario in chamado.comentarios %}
+      <article class="message {% if comentario.autor.is_admin %}message-support{% endif %}"><div class="avatar">{{ comentario.autor.nome_exibicao[:2]|upper }}</div><div class="message-body"><div class="message-head"><strong>{{ comentario.autor.nome_exibicao }}</strong><span>{% if comentario.autor.is_admin %}Equipe TI · {% endif %}{{ comentario.data.strftime('%d/%m/%Y %H:%M') }}</span></div><p>{{ comentario.mensagem }}</p></div></article>
+      {% endfor %}</div>{% else %}<div class="empty compact"><h3>Nenhuma mensagem</h3><p>Use o campo abaixo para registrar uma atualização.</p></div>{% endif %}
+      <form class="card comment-form" method="post" action="{{ url_for('chamados.comentar', chamado_id=chamado.id) }}"><label>Nova mensagem<textarea name="mensagem" rows="4" maxlength="2000" required placeholder="Escreva uma atualização, dúvida ou orientação..."></textarea></label><div class="form-actions"><button class="button primary">Enviar mensagem</button></div></form>
+    </section>
+  </section>
+
+  <aside class="detail-side">
+    <article class="card side-card"><h3>Informações</h3><dl><div><dt>Solicitante</dt><dd>{{ chamado.usuario.nome_exibicao }}</dd></div><div><dt>Usuário</dt><dd>{{ chamado.usuario.username }}</dd></div><div><dt>Urgência</dt><dd>{{ chamado.urgencia }}</dd></div><div><dt>Status</dt><dd>{{ chamado.status }}</dd></div><div><dt>Última atualização</dt><dd>{{ (chamado.atualizado_em or chamado.data).strftime('%d/%m/%Y %H:%M') }}</dd></div></dl></article>
+    <article class="card side-card"><h3>Histórico</h3><div class="timeline">{% for evento in chamado.historico|reverse %}<div class="timeline-item"><span></span><div><strong>{{ evento.acao }}</strong><small>{{ evento.usuario.nome_exibicao if evento.usuario else 'Sistema' }} · {{ evento.data.strftime('%d/%m/%Y %H:%M') }}</small></div></div>{% else %}<p class="muted">Sem movimentações registradas.</p>{% endfor %}</div></article>
+    {% if current_user.is_admin %}<form method="post" action="{{ url_for('chamados.excluir_chamado') }}" onsubmit="return confirm('Excluir definitivamente o chamado #{{ chamado.id }}?')"><input type="hidden" name="id" value="{{ chamado.id }}"><button class="button danger-outline full">Excluir chamado</button></form>{% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,16 +1,1 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <title>Acesso Negado</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/erro.css') }}">
-  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
-</head>
-<body>
-  <div class="error-container">
-    <h1>403</h1>
-    <p>Você não tem permissão para acessar esta página.</p>
-    <a href="{{ url_for('chamados.index') }}">← Voltar para o início</a>
-  </div>
-</body>
-</html>
+{% extends 'base.html' %}{% block title %}Erro 403 · Chamado TI{% endblock %}{% block content %}<div class="error-page"><span class="error-code">403</span><h1>{% if 403 == 400 %}Solicitação inválida{% elif 403 == 403 %}Acesso não autorizado{% else %}Página não encontrada{% endif %}</h1><p>Não foi possível concluir esta navegação.</p><a class="button primary" href="{{ url_for('chamados.index') if current_user.is_authenticated else url_for('auth.login') }}">Voltar ao início</a></div>{% endblock %}
